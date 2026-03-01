@@ -91,3 +91,24 @@ The ESP32 side uses RadioLib; the bridge side uses raw serial — no radio libra
 ```bash
 node test/test_bridge.js   # 40/40 protocol tests, no hardware needed
 ```
+
+## Planned Integrations
+
+### CKB Node (ckb-lora-bridge — this repo)
+- Bolt-on service alongside any CKB full node
+- Zero config changes to the node itself — just point `CKB_RPC` at it
+- Designed to run as a systemd user service on the same machine as the node
+
+### Neuron Wallet integration (future — separate repo: `ckb-lora-neuron`)
+- Neuron is Electron + Node.js — same runtime as this bridge
+- Plan: expose a local WebSocket or HTTP endpoint that Neuron can talk to
+- Neuron would see a "LoRa device connected" in its status bar
+- Device can request balance, sign txs locally, submit via LoRa
+- Architecture: bridge acts as a local RPC adapter between Neuron's internal
+  wallet RPC and the LoRa channel
+- Neuron repo: https://github.com/nervosnetwork/neuron (Electron, MIT)
+- First step: understand Neuron's internal IPC surface (main ↔ renderer)
+
+### Longer term
+- ckb-light-esp POS terminal talking to Neuron on a nearby laptop/phone
+- Hardware wallet signing (ESP32-P4 + SPHINCS+) → submit via Neuron
